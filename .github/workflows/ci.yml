@@ -19,7 +19,7 @@ jobs:
           - toolchain: clang-22-libcxx
             cxx: clang++
             flags: "-stdlib=libc++ -stdlib++-isystem /usr/lib/llvm-22/include/c++/v1"
-          - toolchain: clang-22-libstdcxx
+          - toolchain: clang-22-libstdc
             cxx: clang++
             flags: "-stdlib=libstdc++"
     container: ghcr.io/ai-warevo/ci-cpp23:${{ matrix.toolchain }}
