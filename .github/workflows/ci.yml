@@ -1,13 +1,12 @@
-name: CI (3 toolchains)
+name: CI
 
 on:
   push:
-    branches:
-      - main
-      - master
+    branches: [main, master]
+  pull_request:
 
 jobs:
-  build:
+  build-linux:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -37,5 +36,20 @@ jobs:
         run: cmake --build build
 
       - name: Test
+        run: ./build/util_bin --text "Hello" | grep -qx "olleH"
+
+  build-msvc:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Test
         run: |
-          ./build/util_bin --text "Hello" | grep -qx "olleH"
+          $out = .\build\Release\util_bin.exe --text "Hello"
+          if ($out -ne "olleH") { exit 1 }
