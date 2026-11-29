@@ -1,18 +1,28 @@
-cmake_minimum_required(VERSION 3.15)
+cmake_minimum_required(VERSION 3.31)
 project(UtilityProject VERSION 1.0.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(util_lib STATIC src/reverse.cpp)
+# Library with C++23 module interface
+add_library(util_lib STATIC
+    src/util.reverse.cppm
+)
 
-target_include_directories(util_lib PUBLIC
-    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+target_sources(util_lib PUBLIC FILE_SET CXX_MODULES FILES src/util.reverse.cppm)
+
+target_compile_options(util_lib PRIVATE
+    $<$<CXX_COMPILER_ID:GNU>:-fmodules-ts>
+    $<$<CXX_COMPILER_ID:GNU>:-Wno-experimental>
+)
+
+set_target_properties(util_lib PROPERTIES
+    CXX_SCAN_FOR_MODULES ON
 )
 
 add_library(Utility::lib ALIAS util_lib)
 
+# Executable consuming the module
 add_executable(util_bin src/main.cpp)
-set_target_properties(util_bin PROPERTIES OUTPUT_NAME "util")
-
 target_link_libraries(util_bin PRIVATE util_lib)

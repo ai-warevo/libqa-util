@@ -1,6 +1,7 @@
-#include "util/reverse.hpp"
 #include <iostream>
 #include <string>
+
+import util.reverse;
 
 int main(int argc, char* argv[]) {
     std::string text_to_reverse = "";

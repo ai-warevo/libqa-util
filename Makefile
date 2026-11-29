@@ -1,5 +1,5 @@
 BUILD_DIR = build
-CMAKE_FLAGS = -DCMAKE_BUILD_TYPE=Release
+CMAKE_FLAGS = -G Ninja -DCMAKE_BUILD_TYPE=Release
 
 .PHONY: all configure build clean run-proxy
 
@@ -13,11 +13,7 @@ build: configure
 
 run-proxy: build
 	@echo "--- Запуск прокси-бинарника ---"
-	@if [ -f $(BUILD_DIR)/util ]; then \
-		$(BUILD_DIR)/util --text "Hello"; \
-	else \
-		$(BUILD_DIR)/Debug/util.exe --text "Hello"; \
-	fi
+	$(BUILD_DIR)/util --text "Hello"
 	@echo ""
 
 clean:
