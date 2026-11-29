@@ -2,8 +2,9 @@ name: CI (3 toolchains)
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches:
+      - main
+      - master
 
 jobs:
   build:
