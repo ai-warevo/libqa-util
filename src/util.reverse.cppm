@@ -1,7 +1,6 @@
 module;
 
-#include <string>
-#include <algorithm>
+import std;
 
 export module util.reverse;
 
